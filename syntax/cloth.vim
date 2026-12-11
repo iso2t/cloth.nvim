@@ -55,7 +55,7 @@ execute 'syntax match clothFunction #' . s:name . '\ze' . s:gap . '(#'
 execute 'syntax match clothFunction #' . s:name . '\ze' . s:arguments . '(# nextgroup=clothTypeArgs'
 
 syntax match clothTypeName /\K\k*/ contained nextgroup=@clothBeforeTypeArgs skipwhite skipempty
-syntax cluster clothTypes contains=clothTypeName,clothType,clothModifier,clothDeclaration,clothStructure,clothTypeArgs
+syntax cluster clothTypes contains=clothTypeName,clothType,clothSelf,clothModifier,clothDeclaration,clothStructure,clothTypeArgs
 syntax cluster clothTypes add=clothPlaceholder,clothNumber,clothOperator,clothDelimiter,clothComment
 syntax region clothTypeArgs contained transparent matchgroup=clothDelimiter start=/</ end=/>/
       \ contains=@clothTypes
@@ -160,7 +160,7 @@ highlight default link clothConditional Conditional
 highlight default link clothRepeat Repeat
 highlight default link clothStatement Statement
 highlight default link clothOperator Operator
-highlight default link clothSelf Identifier
+highlight default link clothSelf Keyword
 highlight default link clothBoolean Boolean
 highlight default link clothNull Constant
 highlight default link clothPlaceholder Special

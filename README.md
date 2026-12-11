@@ -12,8 +12,25 @@ span lines. Braced `interop<C>` bodies use Neovim’s bundled C highlighting.
 
 ## Installation
 
-With lazy.nvim, add the checkout as a local plugin. Adjust the directory to
-match its location.
+### lazy.nvim
+
+To have lazy.nvim clone the plugin from GitHub, add this spec to your config.
+If your config imports `plugins`, save it in `lua/plugins/cloth.lua`.
+
+```lua
+return {
+    "iso2t/cloth.nvim",
+    lazy = false,
+}
+```
+
+If you prefer to manage the checkout yourself, clone the repository first.
+
+```sh
+git clone https://github.com/iso2t/cloth.nvim.git ~/Documents/Projects/cloth.nvim
+```
+
+Use this local plugin spec with the path where you cloned the repository.
 
 ```lua
 return {
@@ -22,11 +39,22 @@ return {
 }
 ```
 
-For Neovim’s built-in package loader, place the plugin directory at
-`stdpath('data')/site/pack/local/start/cloth.nvim`.
+### Git with Neovim’s built-in package loader
 
-Start Neovim and open a Cloth file. In that buffer, `:setlocal filetype? syntax?`
-should show `filetype=cloth` and `syntax=cloth`.
+Neovim loads plugins from `site/pack/local/start/` under its data directory.
+This command uses the default data directory on Linux and macOS.
+
+```sh
+git clone https://github.com/iso2t/cloth.nvim.git \
+    ~/.local/share/nvim/site/pack/local/start/cloth.nvim
+```
+
+You can check your data directory in Neovim with `:echo stdpath('data')`.
+
+### Verify the installation
+
+Restart Neovim and open a `.co` or `.clib` file. In that buffer,
+`:setlocal filetype? syntax?` should show `filetype=cloth` and `syntax=cloth`.
 
 ## Tests
 

@@ -8,6 +8,12 @@ local cases = {
   { "namespace demo::inner {", { namespace = "clothNamespace" } },
   { "typedef<class> box<T> {", { box = "clothTypeName", T = "clothTypeName" } },
   { "  def /* field */ <Result> item;", { Result = "clothTypeName" } },
+  { "  mt<Self> receiver() = self;", { Self = "clothTypeName", self = "clothSelf" } },
+  { "  mt<self?> optional() = null;", { self = "clothSelf" } },
+  { "  mt<box<T>> copy() = identity<self>(item);", { self = "clothSelf" } },
+  { "  mt<int> read() = self.value + selfish;", { self = "clothSelf", selfish = "" } },
+  { [[  mt<string> label() = #"{self.value}";]], { self = "clothSelf" } },
+  { [[  mt<string> text() = "self"; // self]], { ['"self"'] = "clothString", ["// self"] = "clothComment" } },
   { "}", {} },
   { "box /* arguments */ <string> value;", { box = "clothUserType", string = "clothType" } },
   { "pub typedef<struct> pair(pub int first, int second);", {
@@ -79,6 +85,8 @@ local cases = {
 
 local function check_buffer()
   assert(vim.bo.filetype == "cloth" and vim.b.current_syntax == "cloth", vim.api.nvim_buf_get_name(0))
+  assert(vim.api.nvim_get_hl(0, { name = "clothSelf", link = true }).link == "Keyword",
+    "self should use the colorscheme's Keyword highlight")
   for row, case in ipairs(cases) do
     for token, expected in pairs(case[2]) do
       local first, last = assert(case[1]:find(token, 1, true))
